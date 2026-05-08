@@ -17,6 +17,7 @@ const menuItems: MenuItem[] = [
     { label: "Interventions", href: "/interventions"  },
     { label: "Compteurs",     href: "/compteurs"      },
     { label: "Paramètres",   href: "/parametres"     },
+    { label: "S'incrire",   href: "/register"     },
 ];
 
 export default function CustomDrawer({ user, ...props }: CustomDrawerProps) {

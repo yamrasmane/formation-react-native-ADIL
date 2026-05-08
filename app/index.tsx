@@ -6,7 +6,7 @@ export default function AccueilScreen() {
     return (
         <View style={styles.ecran}>
             <View style={styles.header}>
-                <Burger title="Accueil" />
+                {/*<Burger title="Accueil" />*/}
             </View>
             <View style={styles.contenu}>
                 <View style={styles.carte}>
@@ -15,9 +15,15 @@ export default function AccueilScreen() {
                 </View>
                 <TouchableOpacity
                     style={styles.bouton}
-                    onPress={() => router.push("/interventions")}
+                    onPress={() => router.push("/login")}
                 >
-                    <Text style={styles.boutonTexte}>Voir mes interventions</Text>
+                    <Text style={styles.boutonTexte}>Se connecter</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                    style={styles.bouton}
+                    onPress={() => router.push("/register")}
+                >
+                    <Text style={styles.boutonTexte}>Créer un compte</Text>
                 </TouchableOpacity>
             </View>
         </View>
