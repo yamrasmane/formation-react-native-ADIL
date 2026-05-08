@@ -1,0 +1,39 @@
+import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import { router } from "expo-router";
+import Burger from "@/app/components/Burger";
+
+export default function AccueilScreen() {
+    return (
+        <View style={styles.ecran}>
+            <View style={styles.header}>
+                <Burger title="Accueil" />
+            </View>
+            <View style={styles.contenu}>
+                <View style={styles.carte}>
+                    <Text style={styles.titre}>Bienvenue sur SONABEL</Text>
+                    <Text style={styles.sousTitre}>Application Terrain Agent</Text>
+                </View>
+                <TouchableOpacity
+                    style={styles.bouton}
+                    onPress={() => router.push("/interventions")}
+                >
+                    <Text style={styles.boutonTexte}>Voir mes interventions</Text>
+                </TouchableOpacity>
+            </View>
+        </View>
+    );
+}
+
+const styles = StyleSheet.create({
+    ecran:       { flex: 1, backgroundColor: "#F4F6F9" },
+    header:      { paddingTop: 50, paddingHorizontal: 20, paddingBottom: 16,
+        backgroundColor: "#fff", borderBottomWidth: 1, borderBottomColor: "#e8ecf0" },
+    contenu:     { flex: 1, justifyContent: "center", alignItems: "center", padding: 24 },
+    carte:       { backgroundColor: "#fff", padding: 24, borderRadius: 14,
+        alignItems: "center", width: "100%" },
+    titre:       { fontSize: 22, fontWeight: "bold", color: "#003087" },
+    sousTitre:   { fontSize: 14, color: "#7A8FA6", marginTop: 8 },
+    bouton:      { marginTop: 32, backgroundColor: "#003087",
+        paddingVertical: 14, paddingHorizontal: 32, borderRadius: 10 },
+    boutonTexte: { color: "#fff", fontSize: 16, fontWeight: "600" },
+});

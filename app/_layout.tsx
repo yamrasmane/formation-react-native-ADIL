@@ -1,35 +1,23 @@
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { Drawer } from 'expo-router/drawer';
-import { Text } from 'react-native';
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { Drawer } from "expo-router/drawer";
+import CustomDrawer from "@/app/components/CustomDrawer";
 
-export default function RootLayout() {
+// En production : viendra de ton contexte Auth
+const user = { nom: "Kaboré", initiales: "KI", code: "SN-0042" };
+
+export default function Layout() {
     return (
         <GestureHandlerRootView style={{ flex: 1 }}>
             <Drawer
-                screenOptions={{
-                    drawerStyle:             { backgroundColor: '#003087' },
-                    drawerActiveTintColor:   '#FFFFFF',
-                    drawerInactiveTintColor: '#A8C4E0',
-                    headerStyle:             { backgroundColor: '#003087' },
-                    headerTintColor:         '#FFFFFF',
-                }}
+                drawerContent={(props) => (
+                    <CustomDrawer {...props} user={user} />
+                )}
+                screenOptions={{ headerShown: false }}
             >
-                <Drawer.Screen
-                    name="(tabs)"         // ← pointe vers le groupe (tabs) entier
-                    options={{ drawerLabel: 'Accueil',     drawerIcon: () => <Text>🏠</Text> }}
-                />
-                <Drawer.Screen
-                    name="compteurs"
-                    options={{ drawerLabel: 'Compteurs',   drawerIcon: () => <Text>📟</Text> }}
-                />
-                <Drawer.Screen
-                    name="parametres"
-                    options={{ drawerLabel: 'Paramètres',  drawerIcon: () => <Text>⚙️</Text> }}
-                />
-                <Drawer.Screen
-                    name="interventions/[id]"
-                    options={{ drawerItemStyle:{display: 'none'} }}
-                />
+                <Drawer.Screen name="index"         options={{ title: "Accueil" }} />
+                <Drawer.Screen name="interventions" options={{ title: "Interventions" }} />
+                <Drawer.Screen name="compteurs"     options={{ title: "Compteurs" }} />
+                <Drawer.Screen name="parametres"    options={{ title: "Paramètres" }} />
             </Drawer>
         </GestureHandlerRootView>
     );

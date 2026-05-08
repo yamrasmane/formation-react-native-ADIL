@@ -1,5 +1,6 @@
 import { View, Text, FlatList, TouchableOpacity, StyleSheet } from 'react-native';
 import { router } from 'expo-router';
+import Burger from "@/app/components/Burger";
 
 const INTERVENTIONS = [
     { id: 1, titre: 'Panne secteur Koulouba', lieu: 'Secteur 15',
@@ -20,6 +21,8 @@ const INTERVENTIONS = [
 
 export default function InterventionsScreen() {
     return (
+        <>
+
         <FlatList
             data={INTERVENTIONS}
             keyExtractor={i => i.id.toString()}
@@ -43,10 +46,13 @@ export default function InterventionsScreen() {
                 </TouchableOpacity>
             )}
         />
-    );
+    </>);
 }
 
 const styles = StyleSheet.create({
+
+    header:      { paddingTop: 50, paddingHorizontal: 20, paddingBottom: 16,
+        backgroundColor: "#fff", borderBottomWidth: 1, borderBottomColor: "#e8ecf0" },
     liste:       { padding: 16 },
     carte:       { flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFF',
         borderRadius: 12, padding: 14, marginBottom: 12 },
